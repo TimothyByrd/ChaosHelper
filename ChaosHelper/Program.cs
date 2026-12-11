@@ -1602,6 +1602,7 @@ namespace ChaosHelper
                     if (newArea != null)
                     {
                         bool isTown = Config.IsTown(newArea);
+                        bool emphasizeArea = false;
 
                         var statusList = new List<string>();
                         if (isTown) statusList.Add(wasTown ? "town" : "to town");
@@ -1609,14 +1610,21 @@ namespace ChaosHelper
                         if (!isPaused && ((isTown && !wasTown) || maxGemLevelMessage == null) && (Config.FlagMaxLevelGemsInOffHand || Config.FlagMaxLevelNonQualityGems))
                             maxGemLevelMessage = await CheckForMaxLevelGems();
                         if (isTown && !string.IsNullOrWhiteSpace(maxGemLevelMessage))
+                        {
                             statusList.Add(maxGemLevelMessage);
+                            emphasizeArea = true;
+                        }
 
                         var hasHideout = sawDiscoverableHideoutLine && !isTown && !Config.IgnoreZoneForDiscoverableHideouts(newArea);
-                        if (hasHideout) statusList.Add("hideout here");
+                        if (hasHideout)
+                        {
+                            statusList.Add("hideout here");
+                            emphasizeArea = true;
+                        }
                         sawDiscoverableHideoutLine = false;
 
                         var status = (statusList.Count > 0) ? $" ({string.Join(" - ", statusList)})" : string.Empty;
-                        overlay?.SetArea($"{newArea}{status}", isTown, emphasizeArea: hasHideout);
+                        overlay?.SetArea($"{newArea}{status}", isTown, emphasizeArea);
                         logger.Info($"new area - {newArea}{status}");
 
                         qualityItems = null;
