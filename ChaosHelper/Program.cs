@@ -1124,8 +1124,7 @@ namespace ChaosHelper
                     CheckIfBetterUpgraded("Orb of Augmentation", "Orb of Alteration", 4);
                     CheckIfBetterUpgraded("Orb of Alteration", "Jeweller's Orb", 2);
                     CheckIfBetterUpgraded("Jeweller's Orb", "Orb of Fusing", 4);
-                    CheckIfBetterUpgraded("Orb of Fusing", "Orb of Chance", 1);
-                    CheckIfBetterUpgraded("Orb of Chance", "Orb of Scouring", 4);
+                    CheckIfBetterUpgraded("Orb of Fusing", "Orb of Scouring", 4);
                     CheckIfBetterUpgraded("Orb of Scouring", "Orb of Regret", 2);
                     CheckIfBetterUpgraded("Orb of Regret", "Orb of Alchemy", 1);
                     CheckIfBetterUpgraded("Blacksmith's Whetstone", "Armourer's Scrap", 1);
