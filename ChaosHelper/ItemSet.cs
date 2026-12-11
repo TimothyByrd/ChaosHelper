@@ -608,11 +608,12 @@ namespace ChaosHelper
             return MakeAQualitySetRecurse(items.Skip(1), minNeeded, allowedSlop);
         }
 
-        struct ItemPair
+        class ItemPair
         {
             public ItemPosition Item1 { get; set; }
             public ItemPosition Item2 { get; set; }
-
+            public ItemPosition Item3 { get; set; }
+            
             public static int Compare(ItemPair ip1, ItemPair ip2)
             {
                 if (ip1.Item1.TabIndex < ip2.Item1.TabIndex)
@@ -642,9 +643,7 @@ namespace ChaosHelper
                 {
                     if (item.FrameType != 2) continue;
                     if (string.IsNullOrWhiteSpace(item.Name)) continue;
-                    if (!nameDict.TryGetValue(item.Name, out ItemPosition value))
-                        nameDict[item.Name] = item;
-                    else
+                    if (nameDict.TryGetValue(item.Name, out ItemPosition value))
                     {
                         var otherItem = value;
                         var item1 = item.TabIndex < otherItem.TabIndex ? item : otherItem;
@@ -652,6 +651,10 @@ namespace ChaosHelper
                         pairs.Add(new ItemPair { Item1 = item1, Item2 = item2 });
                         nameDict.Remove(item.Name);
                     }
+                    else if (pairs.Any(x => String.Equals(x.Item1.Name, item.Name)))
+                        pairs.First(x => String.Equals(x.Item1.Name, item.Name)).Item3 = item;
+                    else
+                        nameDict[item.Name] = item;
                 }
             }
 
@@ -662,14 +665,20 @@ namespace ChaosHelper
             ];
             foreach (var pair in pairs)
             {
+                matchingItems?.Add(pair.Item1);
+                matchingItems?.Add(pair.Item2);
                 var tab1 = DumpTabName(pair.Item1.TabIndex);
                 var tab2 = DumpTabName(pair.Item2.TabIndex);
-                var s = $"tabs {tab1}, {tab2}: '{pair.Item1.Name}' ({pair.Item1.X},{pair.Item1.Y}), ({pair.Item2.X},{pair.Item2.Y})";
+                var s = $"'{pair.Item1.Name}': {tab1} ({pair.Item1.X},{pair.Item1.Y}), {tab2} ({pair.Item2.X},{pair.Item2.Y})";
+                if (pair.Item3 != null)
+                {
+                    matchingItems?.Add(pair.Item3);
+                    var tab3 = DumpTabName(pair.Item3.TabIndex);
+                    s += $", {tab3}: '{pair.Item3.Name}' ({pair.Item3.X},{pair.Item3.Y})";
+                }
                 result.Add(s);
                 s = $"name match: {s}";
                 logger.Info(s);
-                matchingItems?.Add(pair.Item1);
-                matchingItems?.Add(pair.Item2);
             }
             return result;
         }
