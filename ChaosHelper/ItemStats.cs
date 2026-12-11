@@ -159,7 +159,18 @@ namespace ChaosHelper
                 var fractured = modCat.StartsWith("fract");
                 var theArray = json.GetArray(modCat);
                 while (theArray.MoveNext())
-                    CheckMod(theArray.Current.GetString(), fractured);
+                {
+                    var current = theArray.Current;
+                    var modString = String.Empty;
+                    if (current.ValueKind == JsonValueKind.String)
+                        modString = current.GetString();
+                    else if (current.ValueKind == JsonValueKind.Object && current.TryGetProperty("description", out var description) && description.ValueKind == JsonValueKind.String)
+                        modString = description.GetString();
+                    else
+                        logger.Warn($"Could not get mod text for '{current.ToString()}'");
+                    if (!String.IsNullOrWhiteSpace(modString))
+                        CheckMod(modString, fractured);
+                }
             }
 
             var veiledArray = json.GetArray("veiledMods");
