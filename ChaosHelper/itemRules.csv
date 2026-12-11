@@ -56,7 +56,7 @@ Frac MS, Boots, MoveSpeed_fractured >= 25
 Frac Phys, OneHandWeapon, DamPctPhys_fractured >= 100
 Frac Phys, TwoHandWeapon, DamPctPhys_fractured >= 100
 
-Veiled, Any, Veiled >= 1
+# Veiled, Any, Veiled >= 1
 
 Gem Level, Any, GemLvl >= 3
 
@@ -74,6 +74,10 @@ Int Jewel, Jewel, AddInt >= 20
 Dex/Life Jewel, Jewel, AddDex >= 18, PctLife >= 5
 Str/Life Jewel, Jewel, AddStr >= 18, PctLife >= 5
 Int/Life Jewel, Jewel, AddInt >= 18, PctLife >= 5
+Block Jewel, Jewel, BlockStaff >= 2
+Block Jewel, Jewel, BlockDual >= 2
+Block Jewel, Jewel, BlockShield >= 2
+Cold Block Jewel, Jewel, BlockStaff >= 1, DotMulCold > 6
 
 # Stat Amulet, Amulet, TotRes >= 40, MaxLife >= 50, AddDex >= 24, AddStr >= 11
 

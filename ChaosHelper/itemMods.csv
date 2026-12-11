@@ -214,6 +214,22 @@ Gain 1% of Physical Damage as Extra Lightning Damage
 Regenerate 1 Life per second; LifeRegenFlat
 Regenerate 1% of Life per second; LifeRegenPct
 
++1% Chance to Block; Block*0
++1% Chance to Block Attack Damage if you have Blocked Spell Damage Recently; Block*0
++1% Chance to Block Attack Damage if you were Damaged by a Hit Recently; Block*0
++1% Chance to Block Attack Damage when in Off Hand; Block*0
++1% Chance to Block Attack Damage while Dual Wielding; Block*0; BlockDual*0
++1% Chance to Block Attack Damage while holding a Shield; Block*0; BlockShield*0
++1% Chance to Block Attack Damage while on Consecrated Ground; Block*0
++1% Chance to Block Attack Damage while wielding a Staff; Block*0; BlockStaff*0
++1% Chance to Block Projectile Attack Damage; Block*0
++1% chance to Block Spell Damage if you have Blocked Attack Damage Recently; Block*0
++1% Chance to Block Spell Damage if you were Damaged by a Hit Recently; Block*0
++1% Chance to Block Spell Damage while Dual Wielding; Block*0; BlockDual*0
++1% Chance to Block Spell Damage while holding a Shield; Block*0; BlockShield*0
++1% Chance to Block Spell Damage while on Low Life; Block*0
++1% Chance to Block Spell Damage while wielding a Staff; Block*0; BlockStaff*0
+
 # heist mods
 
 1% chance on opening a Chest to not generate Alert Level
@@ -364,26 +380,12 @@ The Ring's Cut reduced by 1%
 +1 to Total Mana Cost of Skills
 +1 to Ward
 +1% chance to be Ignited
-+1% Chance to Block
-+1% Chance to Block Attack Damage if you have Blocked Spell Damage Recently
-+1% Chance to Block Attack Damage if you were Damaged by a Hit Recently
-+1% Chance to Block Attack Damage when in Off Hand
-+1% Chance to Block Attack Damage while Dual Wielding
-+1% Chance to Block Attack Damage while holding a Shield
-+1% Chance to Block Attack Damage while on Consecrated Ground
-+1% Chance to Block Attack Damage while wielding a Staff
-+1% Chance to Block Projectile Attack Damage
-+1% chance to Block Spell Damage if you have Blocked Attack Damage Recently
-+1% Chance to Block Spell Damage if you were Damaged by a Hit Recently
-+1% Chance to Block Spell Damage while Dual Wielding
-+1% Chance to Block Spell Damage while holding a Shield
-+1% Chance to Block Spell Damage while on Low Life
-+1% Chance to Block Spell Damage while wielding a Staff
 +1% chance to Dodge Attack Hits while Focused
 +1% chance to Suppress Spell Damage while your Off Hand is empty
 +1% Monster Chaos Resistance
 +1% Monster Elemental Resistance
 +1% Monster Physical Damage Reduction
++1% to [PlayerItemRarity|Item Rarity]
 +1% to all Elemental Resistances while you have at least 1 Strength
 +1% to all maximum Resistances
 +1% to all maximum Resistances while you have no Endurance Charges
@@ -578,6 +580,7 @@ The Ring's Cut reduced by 1%
 1% increased Cast Speed with Cold Skills
 1% increased Cast Speed with Fire Skills
 1% increased Cast Speed with Lightning Skills
+1% increased Charge Duration
 1% increased Charges used
 1% increased Chill Duration on Enemies
 1% increased Claw Physical Damage when on Low Life
@@ -654,6 +657,7 @@ The Ring's Cut reduced by 1%
 1% increased Evasion and Energy Shield
 1% increased Evasion Rating
 1% increased Evasion Rating during Onslaught
+1% increased Evasion Rating from Equipped Body Armour
 1% increased Evasion Rating while Focused
 1% increased Fire Damage if you have used a Cold Skill Recently
 1% increased Fire Damage taken
@@ -691,6 +695,7 @@ The Ring's Cut reduced by 1%
 1% increased Lightning Tendrils Damage
 1% increased Lightning Trap Lightning Ailment Effect
 1% increased Lightning Warp Damage
+1% increased Mana Cost Efficiency
 1% increased Mana Cost of Skills
 1% increased Mana Recovered
 1% increased Mana Recovery from Flasks
@@ -1106,6 +1111,7 @@ Damage Penetrates 1% Elemental Resistance if you haven't Killed Recently
 Damage Penetrates 1% Elemental Resistances
 Damage Penetrates 1% Fire Resistance
 Damage Penetrates 1% Lightning Resistance
+Damaging Ailments deal damage 1% [DamageFaster|Faster]
 Damaging Ailments deal damage 1% faster
 Damaging Hits always Stun Enemies that are on Full Life
 Deal no Physical Damage
@@ -1123,6 +1129,7 @@ Deals up to 1% more Damage to closer targets
 Debuff can have up to 1 layers of Damage
 Debuff deals 1% of Damage per Charge
 Determination has 1% increased Aura Effect
+Determination has 1% increased Mana Reservation Efficiency
 Determination has 1% reduced Reservation
 Detonate Dead has a 1% chance to detonate an additional corpse
 Divine Ire's beam has 1% increased width
@@ -1136,6 +1143,7 @@ Enemies Ignited by Supported Skills have -1% to Fire Resistance
 Enemies Killed with Attack or Spell Hits Explode, dealing 1% of their Life as Fire Damage
 Enemies Maimed by Supported Skills take 1% increased Physical Damage
 Enemies Maimed by this Skill take 1% increased Physical Damage
+Enemies Maimed by you take 1% increased Damage Over Time
 Enemies you Kill have a 1% chance to Explode, dealing a quarter of their maximum Life as Chaos Damage
 Every third Attack with Supported Melee Attacks deals a Ruthless Blow
 Exerted Attacks Trigger Combust the first time they deal a Melee Hit
@@ -1159,6 +1167,7 @@ Flesh and Stone has 1% increased Mana Reservation Efficiency
 Focus has 1% increased Cooldown Recovery Rate
 Gain +1% to Critical Strike Chance for 1 seconds after Spending a total of 1 Mana
 Gain 1 Endurance Charge per 1 Power
+Gain 1 Energy Shield per Enemy Hit with Attacks
 Gain 1 Life on Culling Strike
 Gain 1 Life per Enemy Hit by Attacks
 Gain 1 Life per Enemy Hit with Attacks
@@ -1237,6 +1246,7 @@ Inflicts 1 Withered Debuffs the first time each Enemy enters the Area
 Inflicts a random Hex on you when your Totems die, with 1% more Effect
 Instant Recovery
 Intelligence from Passives in Radius is Transformed to Dexterity
+Intelligence from Passives in Radius is Transformed to Strength
 Iron Grip
 Knocks Enemies Back on Hit
 Lancing Steel fires an additional Projectile
@@ -1360,6 +1370,7 @@ Rage Vortex Sacrifices +1% of Rage
 Raised Zombies have 1% increased Attack Speed
 Rampage
 Rare Monsters each have a Nemesis Mod
+Recover 1 Life when you Block
 Recover 1 Life when you Ignite an Enemy
 Recover 1% of Life on Kill
 Recover 1% of Life on use
@@ -1376,6 +1387,7 @@ Reforges a magic item with new random modifiers
 Reforges the colour of sockets on an item
 Regenerate 1 Energy Shield per second
 Regenerate 1 Energy Shield per second while a Rare or Unique Enemy is Nearby
+Regenerate 1 Energy Shield per second while a Rare or Unique Enemy is within 1 metres
 Regenerate 1 Life over 1 second
 Regenerate 1 Life over 1 second when you Cast a Spell
 Regenerate 1 Life per second for each affected Enemy
@@ -1496,6 +1508,7 @@ Supported Spells lose 1 Intensity every 1 seconds while moving, or immediately i
 Supported Strike Skills target 1 additional nearby Enemies
 Taunt nearby Enemies for 1 seconds per Stage on Placing the Banner\nEnemies Taunted this way deal 1% less Damage
 Temporal Chains has 1% reduced Effect on you
+The first 1 Mana Burn applied to you have no effect
 Third Stage deals 1% less Damage
 This Skill's Cooldown does not recover during its effect
 Total Recovery per second from Life Leech is Doubled
@@ -1606,4 +1619,3 @@ Your Hexes can affect Hexproof Enemies
 Your Lightning Damage can Freeze but not Shock
 Your Minions spread Caustic Ground on Death, dealing 1% of their maximum Life as Chaos Damage per second
 Your Skills deal you 1% of Mana Spent on Skill Mana Costs as Physical Damage
-Gain 1 Energy Shield per Enemy Hit with Attacks
